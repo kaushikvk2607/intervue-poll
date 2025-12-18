@@ -14,7 +14,7 @@
   --color-white: #FFFFFF;
   --button-gradient: linear-gradient(99.18deg, #8F64E1 -46.89%, #1D68BD 223.45%);
   --heading-gradient: linear-gradient(90deg, #7565D9 0%, #4D0ACD 100%);
-
+  --border-gradient: linear-gradient(92.24deg, #7765DA -8.5%, #1D68BD 101.3%);
 }
 
 
@@ -49,12 +49,33 @@ button {
 }
 
 button.primary {
+  background: var(--button-gradient);
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+button.primary:hover {
+  opacity: 0.9;
+}
+
+button.secondary {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+button.secondary:hover {
   background-color: var(--color-primary);
   color: var(--color-white);
 }
 
-button.primary:hover {
-  background-color: var(--color-accent);
+button.danger {
+  background-color: #ff4444;
+  color: var(--color-white);
+}
+
+button.danger:hover {
+  background-color: #cc0000;
 }
 
 input,
@@ -71,13 +92,114 @@ textarea {
 .card {
   background-color: var(--color-white);
   padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  margin-bottom: 20px;
+  -webkit-background-clip: text;
+  /* -webkit-text-fill-color: transparent; */
+  background-clip: text;
 }
 
-.container {
-  max-width: 1200px;
+.selected-option {
+  position: relative;
+  border: 3px solid transparent;
+  background: linear-gradient(white, white) padding-box,
+    var(--border-gradient) border-box;
+}
+
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--color-primary);
+  animation: spin 1s linear infinite;
+}
+
+.chat-float-button {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--button-gradient);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  transition: transform 0.3s;
+}
+
+.chat-float-button:hover {
+  transform: scale(1.1);
+}
+
+.chat-popup {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  width: 400px;
+  height: 500px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+}
+
+.tab {
+  flex: 1;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s;
+}
+
+.tab.active {
+  border-bottom: 3px solid var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.tab:hover {
+  background-color: #f9f9f9;
   margin: 0 auto;
   padding: 20px;
 }
@@ -86,17 +208,29 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 20px;
   margin-bottom: 20px;
 }
 
 .logo {
   font-weight: bold;
-  font-size: 24px;
-  color: var(--color-primary);
+  font-size: 18px;
+  color: white;
+  width: fit-content;
+  margin: auto;
+  padding: 4px 11px;
+  border-radius: 100px;
+  margin-bottom: 30px;
+  background: var(--heading-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+
 }
 
 .selected-main {
   border: 3px solid;
-
   border-image-source: linear-gradient(92.24deg, #7765DA -8.5%, #1D68BD 101.3%);
 }

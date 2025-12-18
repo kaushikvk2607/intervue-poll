@@ -2,7 +2,8 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, GraduationCap, User } from 'lucide-react';
+
 const Home = () => {
     const navigate = useNavigate();
     const { login } = useAuth();
@@ -20,23 +21,128 @@ const Home = () => {
 
     return (
         <div className="container" style={{ textAlign: 'center', marginTop: '50px' }}>
-            <div className="logo" style={{ marginBottom: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}><Sparkles fill='true'/><p>Intervue Poll</p></div>
-            <h1>Welcome to the Live Polling System</h1>
-            <p>Please select the role that best describes you to begin using the live polling system</p>
+            <div className="logo" style={{
+                
+            }}>
+                <Sparkles size={16} style={{ color: '#ffffffff', fill: '#ffff' }} />
+                <span>Intervue Poll</span>
+            </div>
 
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginTop: '40px' }}>
-                <div className="card" style={{ width: '300px', cursor: 'pointer' }} onClick={handleStudent}>
-                    <h2>I'm a Student</h2>
-                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry</p>
+            <h1 style={{
+                marginBottom: '15px',
+                color: 'var(--color-text-dark)',
+                fontWeight:'initial'
+            }}>
+                Welcome to the <span style={{
+                    background: 'var(--heading-gradient)',
+                    fontWeight: '700',
+                    WebkitBackgroundClip: 'text',
+                    backgroundClip: 'text'
+                }}>Live Polling System</span>
+            </h1>
+
+            <p style={{
+                fontSize: '18px',
+                color: 'var(--color-text-light)',
+                marginBottom: '50px',
+                maxWidth: '600px',
+                margin: '0 auto 50px'
+            }}>
+                Please select the role that best describes you to begin using the live polling system
+            </p>
+
+            <div style={{
+                display: 'flex',
+                justifyContent: 'center',
+                gap: '30px',
+                marginTop: '50px',
+                flexWrap: 'wrap'
+            }}>
+                <div
+                    className="card"
+                    style={{
+                        width: '320px',
+                        cursor: 'pointer',
+                        transition: 'all 0.3s ease',
+                        border: '2px solid transparent',
+                        position: 'relative'
+                    }}
+                    onClick={handleStudent}
+                    onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = 'translateY(-5px)';
+                        e.currentTarget.style.boxShadow = '0 8px 16px rgba(0,0,0,0.15)';
+                    }}
+                    onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = 'translateY(0)';
+                        e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+                    }}
+                >
+                    <div style={{
+                        width: '60px',
+                        height: '60px',
+                        borderRadius: '50%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        margin: '0 auto 20px'
+                    }}>
+                        <GraduationCap size={32} color="black" />
+                    </div>
+                    <h2 style={{ color: 'var(--color-text-dark)', marginBottom: '12px' }}>I'm a Student</h2>
+                    <p style={{ color: 'var(--color-text-light)', lineHeight: '1.6' }}>
+                        Submit answers and view live poll results in real-time
+                    </p>
                 </div>
 
-                <div className="card" style={{ width: '300px', cursor: 'pointer' }} onClick={handleTeacher}>
-                    <h2>I'm a Teacher</h2>
-                    <p>Submit answers and view live poll results in real-time.</p>
+                <div
+                    className="card"
+                    style={{
+                        width: '320px',
+                        cursor: 'pointer',
+                        transition: 'all 0.3s ease',
+                        border: '2px solid transparent'
+                    }}
+                    onClick={handleTeacher}
+                    onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = 'translateY(-5px)';
+                        e.currentTarget.style.boxShadow = '0 8px 16px rgba(0,0,0,0.15)';
+                    }}
+                    onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = 'translateY(0)';
+                        e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+                    }}
+                >
+                    <div style={{
+                        width: '60px',
+                        height: '60px',
+                        borderRadius: '50%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        margin: '0 auto 20px'
+                    }}>
+                        <User size={32} color="black" />
+                    </div>
+                    <h2 style={{ color: 'var(--color-text-dark)', marginBottom: '12px' }}>I'm a Teacher</h2>
+                    <p style={{ color: 'var(--color-text-light)', lineHeight: '1.6' }}>
+                        Create and manage polls, ask questions, and monitor responses
+                    </p>
                 </div>
             </div>
 
-            <button className="primary" style={{ marginTop: '40px' }} onClick={() => { }}>Continue</button>
+            <button
+                className="primary"
+                style={{
+                    marginTop: '60px',
+                    padding: '8px 20px',
+                    fontSize: '18px',
+                    fontWeight: '600',
+                    borderRadius: '80px'
+                }}
+                onClick={() => navigate('/student-login')}
+            >
+                Continue
+            </button>
         </div>
     );
 };

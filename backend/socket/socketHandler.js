@@ -51,22 +51,31 @@ module.exports = (io) => {
         ...pollData,
         _id: newPoll._id,
         totalVotes: 0,
-        results: pollData.options.map(o => ({ ...o, votes: 0 }))
+        results: pollData.options.map(o => ({ ...o, votes: 0 })),
+        isEnded: false
       };
 
       io.emit('pollActive', currentPoll);
 
       // Start timer (optional backend timer to enforce end)
       setTimeout(() => {
-        if (currentPoll && currentPoll._id.toString() === newPoll._id.toString()) {
-             // Timer ended
-             // We can emit an event, but frontend handles timer mostly.
+        if (currentPoll && currentPoll._id.toString() === newPoll._id.toString() && !currentPoll.isEnded) {
+             currentPoll.isEnded = true;
+             io.emit('pollEnded', currentPoll);
         }
       }, (pollData.timer || 60) * 1000);
     });
 
+    socket.on('endPoll', () => {
+      if (currentPoll && socket.id === teacherSocketId) {
+        currentPoll.isEnded = true;
+        io.emit('pollEnded', currentPoll);
+      }
+    });
+
     socket.on('submitAnswer', async ({ pollId, optionIndex }) => {
       if (!currentPoll || currentPoll._id.toString() !== pollId) return;
+      if (currentPoll.isEnded) return;
       if (students[socket.id] && students[socket.id].hasAnswered) return;
 
       // Update in-memory results
