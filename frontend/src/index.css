@@ -1,0 +1,102 @@
+:root {
+  --color-primary: #7765DA;
+  /* Medium Slate Blue */
+  --color-secondary: #5767D0;
+  /* Soft Royal Blue */
+  --color-accent: #4F0DCE;
+  /* Vivid Electric Violet */
+  --color-background: #F2F2F2;
+  /* Off-White / Cultured */
+  --color-text-dark: #373737;
+  /* Dark Charcoal */
+  --color-text-light: #6E6E6E;
+  /* Medium Gray */
+  --color-white: #FFFFFF;
+  --button-gradient: linear-gradient(99.18deg, #8F64E1 -46.89%, #1D68BD 223.45%);
+  --heading-gradient: linear-gradient(90deg, #7565D9 0%, #4D0ACD 100%);
+
+}
+
+
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-background);
+  color: var(--color-text-dark);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+button.primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+button.primary:hover {
+  background-color: var(--color-accent);
+}
+
+input,
+select,
+textarea {
+  padding: 10px;
+  border: 1px solid var(--color-text-light);
+  border-radius: 4px;
+  font-size: 16px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.card {
+  background-color: var(--color-white);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 24px;
+  color: var(--color-primary);
+}
+
+.selected-main {
+  border: 3px solid;
+
+  border-image-source: linear-gradient(92.24deg, #7765DA -8.5%, #1D68BD 101.3%);
+}
